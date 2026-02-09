@@ -15,13 +15,13 @@
     "@mui/icons-material": "^7.3.7",
     "@mui/material": "^7.3.7",
     "@mui/x-data-grid": "^8.27.0",
+    "@react-google-maps/api": "^2.20.8",
     "@tanstack/react-query": "^5.90.20",
     "axios": "^1.13.5",
-    "leaflet": "^1.9.4",
+    "ol": "^10.7.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.71.1",
-    "react-leaflet": "^5.0.0",
     "zustand": "^5.0.11"
   },
   "devDependencies": {

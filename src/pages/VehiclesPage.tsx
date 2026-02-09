@@ -6,6 +6,8 @@ import { useVehicleStore } from "../entities/vehicle/store"
 import { VehicleTable } from "../widgets/vehicle-table/VehicleTable"
 import { VehicleEditModal } from "../widgets/vehicle-table/VehicleEditModal"
 import { VehicleAddModal } from "../widgets/vehicle-table/VehicleAddModal"
+import { Select, MenuItem, FormControl, InputLabel } from "@mui/material"
+import { VehicleMap } from "../widgets/vehicle-map/VehicleMap"
 
 export const VehiclesPage = () => {
   const { data } = useVehicles()
@@ -16,9 +18,19 @@ export const VehiclesPage = () => {
   const [modalOpen, setModalOpen] = useState(false)
   const [addModalOpen, setAddModalOpen] = useState(false)
   const addVehicle = useVehicleStore(s => s.addVehicle)
-
-const updateVehicle = useVehicleStore(s => s.updateVehicle)
-useEffect(() => {
+  const [sortField, setSortField] = useState<"year" | "price" | "">("")
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc")
+  const updateVehicle = useVehicleStore(s => s.updateVehicle)
+  const sortedVehicles = [...vehicles].sort((a, b) => {
+    if (!sortField) return 0
+    const valA = a[sortField]
+    const valB = b[sortField]
+    if (valA < valB) return sortOrder === "asc" ? -1 : 1
+    if (valA > valB) return sortOrder === "asc" ? 1 : -1
+    return 0
+  })
+  
+  useEffect(() => {
     if (data && vehicles.length === 0) {
       setVehicles(data.filter((v): v is Vehicle => !!v))
     }
@@ -31,15 +43,18 @@ useEffect(() => {
       </Typography>
 
       <VehicleTable
-  vehicles={vehicles}
-  onDelete={(id) => {
-    if (confirm("Delete vehicle?")) removeVehicle(id)
-  }}
+  vehicles={sortedVehicles}
+  onDelete={(id) => removeVehicle(id)}
   onEdit={(v) => {
     setEditVehicle(v)
     setModalOpen(true)
   }}
 />
+<Typography variant="h6" sx={{ mt: 4, mb: 2 }}>
+  Vehicles Map
+</Typography>
+<VehicleMap vehicles={vehicles} />
+<VehicleMap vehicles={vehicles} />
 <Button variant="contained" onClick={() => setAddModalOpen(true)} sx={{ mb: 2 }}>
   Add Vehicle
 </Button>
@@ -54,6 +69,30 @@ useEffect(() => {
   vehicle={editVehicle}
   onSave={(id, data) => updateVehicle(id, data)}
 />
+<FormControl sx={{ mb: 2, minWidth: 150, mr: 2 }}>
+  <InputLabel>Sort by</InputLabel>
+  <Select
+    value={sortField}
+    label="Sort by"
+    onChange={(e) => setSortField(e.target.value as "year" | "price" | "")}
+  >
+    <MenuItem value="">None</MenuItem>
+    <MenuItem value="year">Year</MenuItem>
+    <MenuItem value="price">Price</MenuItem>
+  </Select>
+</FormControl>
+
+<FormControl sx={{ mb: 2, minWidth: 120 }}>
+  <InputLabel>Order</InputLabel>
+  <Select
+    value={sortOrder}
+    label="Order"
+    onChange={(e) => setSortOrder(e.target.value as "asc" | "desc")}
+  >
+    <MenuItem value="asc">Ascending</MenuItem>
+    <MenuItem value="desc">Descending</MenuItem>
+  </Select>
+</FormControl>
     </Container>
   )
 }
