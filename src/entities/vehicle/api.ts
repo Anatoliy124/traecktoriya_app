@@ -11,9 +11,11 @@ export const getVehicles = async (): Partial<Vehicle[]> => {
     return res.data
 }
 
+export const deleteVehicle = async (id: number) => {
+    await api.delete(`/vehicles/${id}`)
+  }
+
+
 export const updateVehicle = (id: number, data: Partial<Vehicle>) => {
     api.put(`/vehicles/${id}`)
 }
-
-export const deleteVehicle = (id: number) =>
-  api.delete(`/vehicles/${id}`)
