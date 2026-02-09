@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from "react"
 import { Map, View } from "ol"
 import TileLayer from "ol/layer/Tile"
 import OSM from "ol/source/OSM"
-import { fromLonLat } from "ol/proj"
+import Overlay from "ol/Overlay"
 import Feature from "ol/Feature"
 import Point from "ol/geom/Point"
 import VectorLayer from "ol/layer/Vector"
 import VectorSource from "ol/source/Vector"
 import { Icon, Style } from "ol/style"
-import Overlay from "ol/Overlay"
+import { fromLonLat } from "ol/proj"
 import type { Vehicle } from "../../entities/vehicle/types"
 
 interface Props {
@@ -20,13 +20,11 @@ export const VehicleMap = ({ vehicles }: Props) => {
   const popupRef = useRef<HTMLDivElement>(null)
   const mapInstance = useRef<Map | null>(null)
   const overlayRef = useRef<Overlay | null>(null)
-
   const [selectedVehicle, setSelectedVehicle] = useState<Vehicle | null>(null)
 
   useEffect(() => {
     if (!mapRef.current) return
 
-    // Инициализация карты
     if (!mapInstance.current) {
       mapInstance.current = new Map({
         target: mapRef.current,
@@ -41,16 +39,13 @@ export const VehicleMap = ({ vehicles }: Props) => {
         })
       })
 
-      // Создаем overlay для popup
       overlayRef.current = new Overlay({
         element: popupRef.current!,
-        autoPan: true,
-        autoPanAnimation: { duration: 250 }
+        autoPan: { animation: { duration: 250 } }
       })
       mapInstance.current.addOverlay(overlayRef.current)
     }
 
-    // Создаём маркеры
     const features = vehicles.map((v) => {
       const feature = new Feature({
         geometry: new Point(fromLonLat([v.longitude, v.latitude])),
@@ -68,16 +63,13 @@ export const VehicleMap = ({ vehicles }: Props) => {
     })
 
     const vectorLayer = new VectorLayer({
-      source: new VectorSource({
-        features
-      })
+      source: new VectorSource({ features })
     })
 
-    // Удаляем старый слой маркеров
+    // Удаляем старый слой
     mapInstance.current.getLayers().forEach((layer) => {
       if (layer instanceof VectorLayer) mapInstance.current?.removeLayer(layer)
     })
-
     mapInstance.current.addLayer(vectorLayer)
 
     // Клик по карте
@@ -119,4 +111,4 @@ export const VehicleMap = ({ vehicles }: Props) => {
       </div>
     </div>
   )
-}
+} // <- убедись, что это закрывает функцию
