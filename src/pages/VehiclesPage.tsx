@@ -60,7 +60,7 @@ export const VehiclesPage = () => {
 />
 <TablePagination
   component="div"
-  count={sortedVehicles.length} // всего элементов
+  count={sortedVehicles.length} 
   page={page}
   onPageChange={(event, newPage) => setPage(newPage)}
   rowsPerPage={rowsPerPage}
@@ -70,24 +70,13 @@ export const VehiclesPage = () => {
   }}
   rowsPerPageOptions={[5, 10, 20]}
 />
-<Typography variant="h6" sx={{ mt: 4, mb: 2 }}>
-  Vehicles Map
-</Typography>
-<VehicleMap vehicles={vehicles} />
-<VehicleMap vehicles={vehicles} />
 <Button variant="contained" onClick={() => setAddModalOpen(true)} sx={{ mb: 2 }}>
   Add Vehicle
 </Button>
 <VehicleAddModal
   open={addModalOpen}
   onClose={() => setAddModalOpen(false)}
-  onAdd={(v) => addVehicle({ ...v, id: Date.now() })} // id генерируем локально
-/>
-<VehicleEditModal
-  open={modalOpen}
-  onClose={() => setModalOpen(false)}
-  vehicle={editVehicle}
-  onSave={(id, data) => updateVehicle(id, data)}
+  onAdd={(v) => addVehicle({ ...v, id: Date.now() })} 
 />
 <FormControl sx={{ mb: 2, minWidth: 150, mr: 2 }}>
   <InputLabel>Sort by</InputLabel>
@@ -113,6 +102,18 @@ export const VehiclesPage = () => {
     <MenuItem value="desc">Descending</MenuItem>
   </Select>
 </FormControl>
+<VehicleEditModal
+  open={modalOpen}
+  onClose={() => setModalOpen(false)}
+  vehicle={editVehicle}
+  onSave={(id, data) => updateVehicle(id, data)}
+/>
+<Typography variant="h6" sx={{ mt: 4, mb: 2 }}>
+  Vehicles Map
+</Typography>
+<VehicleMap vehicles={vehicles} />
+
+
     </Container>
   )
 }

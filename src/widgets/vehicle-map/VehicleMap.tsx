@@ -66,13 +66,11 @@ export const VehicleMap = ({ vehicles }: Props) => {
       source: new VectorSource({ features })
     })
 
-    // Удаляем старый слой
     mapInstance.current.getLayers().forEach((layer) => {
       if (layer instanceof VectorLayer) mapInstance.current?.removeLayer(layer)
     })
     mapInstance.current.addLayer(vectorLayer)
 
-    // Клик по карте
     mapInstance.current.on("singleclick", (evt) => {
       const feature = mapInstance.current!.forEachFeatureAtPixel(evt.pixel, (f) => f)
       if (feature) {
@@ -111,4 +109,4 @@ export const VehicleMap = ({ vehicles }: Props) => {
       </div>
     </div>
   )
-} // <- убедись, что это закрывает функцию
+} 

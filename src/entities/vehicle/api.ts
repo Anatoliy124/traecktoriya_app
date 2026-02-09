@@ -6,10 +6,10 @@ const api = axios.create({
 })
 
 
-export const getVehicles = async (): Partial<Vehicle[]> => {
-    const res = await api.get("/vehicles")
-    return res.data
-}
+export const getVehicles = async (): Promise<Vehicle[]> => {
+    const response = await axios.get<Vehicle[]>("https://task.tspb.su/test-task/vehicles")
+    return response.data || [] 
+  }
 
 export const deleteVehicle = async (id: number) => {
     await api.delete(`/vehicles/${id}`)
