@@ -5,6 +5,5 @@ export const useVehicles = () => {
   return useQuery({
     queryKey: ["vehicles"],
     queryFn: getVehicles,
-    select: (res) => res.data
   })
 }

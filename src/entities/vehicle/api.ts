@@ -5,12 +5,10 @@ const api = axios.create({
     baseURL: "https://task.tspb.su/test-task"
 })
 
-export const getVehicles = () => {
-    api.get<Vehicle[]>("/vehicles")
-}
 
-export const createVehicle = (data: Partial<Vehicle>) => {
-    api.post("/vehicles", data)
+export const getVehicles = async (): Partial<Vehicle[]> => {
+    const res = await api.get("/vehicles")
+    return res.data
 }
 
 export const updateVehicle = (id: number, data: Partial<Vehicle>) => {
